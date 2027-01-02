@@ -390,11 +390,11 @@ async function round(){clear();quick=false;const f=S.fs,b=bet();let win=0;
  if(base){if(sc){const cells=[];full.forEach((r,c)=>r.forEach((s,i)=>s||cells.push([c,i])));ws.push({cells,p:sc})}if(f){await byLine(ws,0,before,b);if(base>=b*15)await count(base,base,base/b)}else{const had=await fullLine(ws,b);light(ws);if(base>had)await count(had,base,base/b);else if(base>=b*15)await count(base,base,base/b)}await wait(f||auto?450:100)}
  if(ex){clear();for(const c of ex.reels){view[c]=[f.sym,f.sym,f.sym];put(c);reels[c].querySelectorAll('.cell').forEach(e=>e.classList.add('grow'));A.grow(c);await wait(320)}
   await byLine(E.LINES.map((l,i)=>({i,p:ex.p/10,n:ex.reels.length,cells:ex.reels.map(c=>[c,l[c]])})),base,before,b);if(extra>=b*15)await count(win,win,extra/b);await wait(700)}
- $('coins').textContent=fmt(S.coins);
+ $('coins').textContent=fmt(S.coins);if(!f&&win>=b*5&&window.TL)TL.score('amber',win/b);
  if(f&&n>2){await ask('10 more spins','The sea is not done with you yet.','Continue',0)}
  if(start){await wait(500);await intro()}
  if(done){clear();if(done.total>=done.bet*20)rain(120);A.music(false);A.fanfare(2);let shut=false;const a=ask('Bonus complete','','Collect',done.sym);$('ap').innerHTML='You brought home<span id="tot">0</span>credits';
-  if(done.total)coins(0,done.total,2400,v=>{const e=$('tot');if(e)e.textContent=fmt(v)},()=>shut).then(()=>shut||A.register());await a;shut=true;$('win').textContent=fmt(done.total)}
+  if(done.total)coins(0,done.total,2400,v=>{const e=$('tot');if(e)e.textContent=fmt(v)},()=>shut).then(()=>shut||A.register());await a;shut=true;if(done.total>=done.bet*5&&window.TL)TL.score('amber',done.total/done.bet);$('win').textContent=fmt(done.total)}
  else if(!f&&base&&!auto&&!start)cycle(ws)}
 async function intro(){const f=S.fs;await ask('10 free spins','The sea now picks one symbol. It will grow to fill whole reels.','Let the sea choose',0);
  clear();const d=$('ask');$('at').textContent='Choosing…';$('ap').textContent='';$('ok').style.visibility='hidden';$('no').hidden=true;d.oncancel=e=>e.preventDefault();d.showModal();
@@ -431,5 +431,5 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=fal
 addEventListener('appinstalled',()=>b.hidden=true);
 b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;b.hidden=true}}
 </script>
-</body>
+<script>if(location.hostname==='turretlounge.com'){const s=document.createElement('script');s.src='/scores.js';document.body.append(s)}</script></body>
 </html>
